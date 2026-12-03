@@ -1,0 +1,27 @@
+{
+  "name": "smootea",
+  "version": "1.0.0",
+  "description": "Final Project, Courtesy of 2ITE-Group5-AppDev-InfoMan",
+  "keywords": [
+    "Smootea"
+  ],
+  "homepage": "https://github.com/Playlocks/Smootea#readme",
+  "bugs": {
+    "url": "https://github.com/Playlocks/Smootea/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Playlocks/Smootea.git"
+  },
+  "license": "ISC",
+  "author": "Ethan Ayllon, Brandon Umali, Samuel Lopez, Ralph Gotinga",
+  "type": "commonjs",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0"
+  }
+}

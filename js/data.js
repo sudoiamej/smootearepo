@@ -38,3 +38,23 @@ const PRODUCTS = [
 ].map(p => ({ ...p, img: `assets/images/products/${p.id}.jpg`, prices: SIZES[p.cat] }));
 
 const BEST_SELLERS = ["graham", "mango-premium", "melon-fruit"];
+
+/* ---------- Admin overrides: prices + availability saved by admin.html ---------- */
+const ADMIN_STATE_KEY = "smooteas_admin_v1";
+const ALL_PRODUCTS = PRODUCTS.slice(); // every drink, including unavailable ones (used by the admin dashboard)
+(function applyAdminState() {
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(ADMIN_STATE_KEY)) || {}; } catch (e) { /* storage blocked */ }
+  ALL_PRODUCTS.forEach((p) => {
+    const s = state[p.id] || {};
+    const prices = { ...p.prices };
+    Object.keys(prices).forEach((k) => {
+      const n = s.prices && Number(s.prices[k]);
+      if (Number.isInteger(n) && n > 0 && n <= 9999) prices[k] = n;
+    });
+    p.prices = prices;
+    p.available = s.available !== false;
+  });
+  // hide unavailable drinks from the customer pages (menu, order, best sellers, cart)
+  for (let i = PRODUCTS.length - 1; i >= 0; i--) if (!PRODUCTS[i].available) PRODUCTS.splice(i, 1);
+})();

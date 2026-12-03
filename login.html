@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login | Smooteas Cafe</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="login">
+  <main class="login-page">
+    <div class="login-side">
+      <a class="login-back" href="index.html">&lsaquo; Back to site</a>
+      <section class="login-card" aria-labelledby="login-title">
+        <h1 id="login-title">Hello, Admin!</h1>
+        <p class="lead">Log in to get started</p>
+        <form id="login-form" novalidate>
+          <div class="login-field">
+            <label class="sr-only" for="login-user">Username</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-8 9-8s9 3 9 8z"/></svg>
+            <input id="login-user" type="text" placeholder="Username" autocomplete="username" required>
+          </div>
+          <div class="login-field">
+            <label class="sr-only" for="login-pass">Password</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V7a6 6 0 0112 0v3h1a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V11a1 1 0 011-1zm2 0h8V7a4 4 0 00-8 0z"/></svg>
+            <input id="login-pass" type="password" placeholder="Password" autocomplete="current-password" required>
+          </div>
+          <p class="login-error" id="login-error" role="alert"></p>
+          <button class="login-btn" type="submit">Log in</button>
+          <span class="login-forgot">Forgot your password?</span>
+        </form>
+      </section>
+    </div>
+    <div class="login-photo" role="img" aria-label="A hand holding up a Smooteas shake against a blue sky"></div>
+  </main>
+  <script src="js/admin.js"></script>
+</body>
+</html>
