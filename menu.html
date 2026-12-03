@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu | Smooteas Cafe</title>
+  <meta name="description" content="Browse every Classic and Premium shake at Smooteas Cafe.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="menu">
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Smooteas Cafe home"><span class="logo-box">SMOOTEAS</span><span class="logo-cafe">CAFE<sup>&reg;</sup></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="order.html">Order</a></li>
+        <li><a href="menu.html" aria-current="page">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="location.html">Location</a></li>
+      </ul>
+      <a class="btn-contact" href="#contact">Contact us</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <h1 class="sr-only">Explore our shakes</h1>
+      <img src="assets/images/explore-shakes.jpg" alt="A strawberry shake splashing in milk with fresh strawberries. Explore our shakes." width="1798" height="667">
+    </section>
+
+    <div class="bar">
+      <div class="bar-inner">
+        <h2>Menu</h2>
+        <form class="search" role="search">
+          <label class="sr-only" for="menu-search">Search our drinks</label>
+          <input id="menu-search" type="search" placeholder="Search our drinks" autocomplete="off">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21" stroke-linecap="round"/></svg>
+        </form>
+      </div>
+    </div>
+
+    <section class="menu-section" id="classic" aria-labelledby="classic-title">
+      <h2 id="classic-title">Classic Shakes</h2>
+      <div class="rule"></div>
+      <div class="menu-grid" id="grid-classic"></div>
+    </section>
+
+    <section class="menu-section" id="premium" aria-labelledby="premium-title">
+      <h2 id="premium-title">Premium Shakes</h2>
+      <div class="rule"></div>
+      <div class="menu-grid" id="grid-premium"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <a class="logo" href="index.html" aria-label="Smooteas Cafe home"><span class="logo-box">SMOOTEAS</span><span class="logo-cafe">CAFE<sup>&reg;</sup></span></a>
+      <div class="footer-cols">
+        <div><h4>About Us</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="menu.html">Our Menu</a></li><li>Careers</li></ul></div>
+        <div><h4>Order Online</h4><ul><li>Delivery</li><li>Grab Partnership</li></ul></div>
+        <div><h4>Learn</h4><ul><li>Nutrition Facts</li><li>Sustainability</li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="mailto:smooteas@gmail.com">smooteas@gmail.com</a></li><li><a href="tel:+639988511005">(+63) 998 851 1005</a></li></ul></div>
+      </div>
+    </div>
+    <div class="socials">
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path fill="#fff" d="M13.2 19v-6h2l.3-2.3h-2.3V9.3c0-.7.2-1.1 1.2-1.1h1.2V6.1c-.2 0-.9-.1-1.8-.1-1.8 0-3 1.100-3 3.100v1.600h-2V13h2v6z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><rect x="7" y="7" width="10" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.6" cy="8.4" r=".8" fill="#fff"/></svg></a>
+      <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></a>
+    </div>
+    <div class="copyright">2026 Smooteas Cafe, Inc. All Rights Reserved</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

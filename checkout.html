@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Smooteas Cafe</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="checkout">
+
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Smooteas Cafe home"><span class="logo-box">SMOOTEAS</span><span class="logo-cafe">CAFE<sup>&reg;</sup></span></a>
+    <a class="btn-contact solo" href="#contact">Contact us</a>
+  </header>
+
+  <main class="checkout">
+    <div class="checkout-head">
+      <div>
+        <a class="back-link" href="order.html">&lsaquo; Back to Order Online</a>
+        <h1>Checkout</h1>
+        <p>Store Pickup Only - Pineda, Pasig City Branch</p>
+      </div>
+    </div>
+
+    <div class="empty-cart" id="empty-cart" hidden>
+      <p>Your pickup bag is empty.</p>
+      <a class="btn-solid" href="order.html">Browse drinks</a>
+    </div>
+
+    <div id="checkout-content">
+      <section class="panel" aria-labelledby="sum-title">
+        <h2 id="sum-title">Order Summary</h2>
+        <p class="sub" id="bag-count">0 items in your pickup bag</p>
+        <hr>
+        <ul class="sum-list" id="summary-list"></ul>
+        <div class="sum-total"><span>Total Due</span><span id="total-due">&#8369;0</span></div>
+        <p class="fine">By placing your order, you agree to pickup your beverages at Smooteas Cafe (Pineda, Pasig City)</p>
+      </section>
+
+      <form id="checkout-form" novalidate>
+        <section class="panel" aria-labelledby="cust-title">
+          <h2 id="cust-title">1. Customer Details</h2>
+          <p class="sub">Details for Verification in Beverage Pickup</p>
+          <hr>
+          <div class="fields">
+            <div class="field"><label for="first-name">First name</label><input id="first-name" name="first" type="text" autocomplete="given-name" required></div>
+            <div class="field"><label for="last-name">Last name</label><input id="last-name" name="last" type="text" autocomplete="family-name" required></div>
+            <div class="field"><label for="phone">Mobile number</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+\s()\-]{7,16}" placeholder="0917 123 4567" required></div>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="pay-title">
+          <h2 id="pay-title">2. Payment Method</h2>
+          <p class="sub">Choose how you&rsquo;d like to pay</p>
+          <hr>
+          <div class="pay-options">
+            <label class="pay"><input type="radio" name="pay" value="cash" checked><div><strong>Cash on Pickup</strong><span>Pay at the counter when you collect your order</span></div></label>
+            <label class="pay"><input type="radio" name="pay" value="gcash"><div><strong>GCash</strong><span>Pay with your GCash wallet</span></div></label>
+            <label class="pay"><input type="radio" name="pay" value="card"><div><strong>Debit / Credit Card</strong><span>Proceed with Card payment for seamless cashless payment</span></div></label>
+          </div>
+        </section>
+
+        <button class="place-btn" type="submit">Place Pickup Order</button>
+      </form>
+    </div>
+
+    <section class="placed" id="placed" hidden aria-live="polite">
+      <div class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></div>
+      <h2>Thanks, <span id="placed-name"></span>!</h2>
+      <p>Your pickup order is placed. Total due: <strong id="placed-total"></strong></p>
+      <p>Show this order number at the counter:</p>
+      <div class="code" id="placed-code"></div>
+      <div><a class="btn-solid" href="order.html">Order more</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-inner">
+      <a class="logo" href="index.html" aria-label="Smooteas Cafe home"><span class="logo-box">SMOOTEAS</span><span class="logo-cafe">CAFE<sup>&reg;</sup></span></a>
+      <div class="footer-cols">
+        <div><h4>About Us</h4><ul><li><a href="about.html">Our Story</a></li><li><a href="menu.html">Our Menu</a></li><li>Careers</li></ul></div>
+        <div><h4>Order Online</h4><ul><li>Delivery</li><li>Grab Partnership</li></ul></div>
+        <div><h4>Learn</h4><ul><li>Nutrition Facts</li><li>Sustainability</li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="mailto:smooteas@gmail.com">smooteas@gmail.com</a></li><li><a href="tel:+639988511005">(+63) 998 851 1005</a></li></ul></div>
+      </div>
+    </div>
+    <div class="socials">
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path fill="#fff" d="M13.2 19v-6h2l.3-2.3h-2.3V9.3c0-.7.2-1.1 1.2-1.1h1.2V6.1c-.2 0-.9-.1-1.8-.1-1.8 0-3 1.100-3 3.100v1.600h-2V13h2v6z"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><rect x="7" y="7" width="10" height="10" rx="3" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="12" r="2.4" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="15.6" cy="8.4" r=".8" fill="#fff"/></svg></a>
+      <a href="#" aria-label="X"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg></a>
+    </div>
+    <div class="copyright">2026 Smooteas Cafe, Inc. All Rights Reserved</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
