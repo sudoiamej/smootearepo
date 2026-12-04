@@ -85,7 +85,7 @@
     el.setAttribute("role", "button");
     el.tabIndex = 0;
     el.dataset.id = p.id;
-    el.setAttribute("aria-label", `Order ${p.name}, from ${peso(p.prices.M)}`);
+    el.setAttribute("aria-label", `Order ${p.name}, from ${peso(p.prices.M ?? p.prices.L)}`);
     el.innerHTML = `<img src="${p.img}" alt="" loading="lazy" width="${150}" height="${150}"><h3></h3><p></p>`;
     $("h3", el).textContent = p.name;
     $("p", el).textContent = p.desc;
@@ -97,8 +97,8 @@
     el.className = "card";
     el.tabIndex = 0;
     el.setAttribute("role", "link");
-    el.setAttribute("aria-label", `Order ${p.name}, from ${peso(p.prices.M)}`);
-    el.innerHTML = `<a class="price-pill" href="order.html?item=${p.id}" tabindex="-1">${peso(p.prices.M)}</a>
+    el.setAttribute("aria-label", `Order ${p.name}, from ${peso(p.prices.M ?? p.prices.L)}`);
+    el.innerHTML = `<a class="price-pill" href="order.html?item=${p.id}" tabindex="-1">${peso(p.prices.M ?? p.prices.L)}</a>
       <img src="${p.img}" alt="${p.name}" loading="lazy"><h3></h3><p></p>`;
     $("h3", el).textContent = p.name;
     $("p", el).textContent = p.desc;
@@ -210,7 +210,8 @@
     function openDetail(id) {
       const p = byId(id);
       if (!p) return;
-      current = { product: p, size: null, qty: 1 };
+      const sizeEntries = Object.entries(p.prices);
+      current = { product: p, size: sizeEntries.length === 1 ? sizeEntries[0][0] : null, qty: 1 };
       $("#detail-img").src = p.img;
       $("#detail-img").alt = p.name;
       $("#detail-name").textContent = p.name;
@@ -221,8 +222,9 @@
         b.className = "size-btn";
         b.dataset.size = size;
         b.setAttribute("aria-pressed", "false");
-        b.textContent = `${size} - ${peso(price)}`;
-        b.setAttribute("aria-label", `${SIZE_NAMES[size]}, ${peso(price)}`);
+        const oz = size === "M" ? "16oz" : (p.id === "mango-overload" ? "22oz" : "20oz");
+        b.textContent = `${size} (${oz}) - ${peso(price)}`;
+        b.setAttribute("aria-label", `${SIZE_NAMES[size]} ${oz}, ${peso(price)}`);
         sizesEl.appendChild(b);
       });
       updateDetail();

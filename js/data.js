@@ -1,7 +1,7 @@
 /* Menu data. Prices are in pesos, per size. */
 const SIZES = {
   classic: { M: 100, L: 120 },
-  premium: { M: 150, L: 170 }
+  premium: { L: 150 }
 };
 
 const PRODUCTS = [
@@ -24,6 +24,7 @@ const PRODUCTS = [
   { id: "cheese", name: "Cheese Shake", cat: "classic",
     desc: "Creamy, savory-sweet cheddar blended with chilled milk into a nostalgic favorite." },
   { id: "mango-overload", name: "Mango Overload Shake", cat: "premium",
+    prices: { M: 120, L: 150 },
     desc: "Creamy mango shake topped with boba, cheesecake foam, graham, and cheese." },
   { id: "mango-premium", name: "Mango Premium Shake", cat: "premium",
     desc: "Rich mango blend topped with chewy boba and creamy cheesecake foam." },
@@ -35,7 +36,7 @@ const PRODUCTS = [
     desc: "Sweet strawberry blend topped with chewy boba and cheesecake foam." },
   { id: "avocado-premium", name: "Avocado Premium Shake", cat: "premium",
     desc: "Creamy avocado blend topped with chewy boba and cheesecake foam." }
-].map(p => ({ ...p, img: `assets/images/products/${p.id}.jpg`, prices: SIZES[p.cat] }));
+].map(p => ({ ...p, img: `assets/images/products/${p.id}.jpg`, prices: p.prices || SIZES[p.cat] }));
 
 const BEST_SELLERS = ["graham", "mango-premium", "melon-fruit"];
 

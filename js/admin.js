@@ -78,7 +78,11 @@
     $("h3", el).textContent = p.name;
     $(".sr-only", el).textContent = `${p.name} available`;
 
-    const priceLine = () => { $(".a-price", el).textContent = `M ${peso(p.prices.M)} \u00B7 L ${peso(p.prices.L)}`; };
+    const priceLine = () => {
+      $(".a-price", el).textContent = p.prices.M !== undefined
+        ? `M ${peso(p.prices.M)} \u00B7 L ${peso(p.prices.L)}`
+        : `L ${peso(p.prices.L)}`;
+    };
     priceLine();
 
     $("input[type=checkbox]", el).addEventListener("change", async (e) => {
