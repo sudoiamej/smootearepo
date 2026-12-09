@@ -32,6 +32,15 @@ module.exports = async function handler(req, res) {
 
   if (req.method === "DELETE") {
     const body = req.body || {};
+    if (body.clearAll === true) {
+      try {
+        await orderRepo.clearAll();
+        return res.status(200).json({ ok: true });
+      } catch (err) {
+        console.error("DELETE /api/admin/orders clearAll error:", err);
+        return res.status(500).json({ error: "Failed to clear orders." });
+      }
+    }
     const orderRef = typeof body.orderRef === "string" ? body.orderRef.trim() : "";
     if (!orderRef) return res.status(400).json({ error: "Order reference is required." });
 

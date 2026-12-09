@@ -48,7 +48,10 @@
     </div>
     <div id="tab-orders" hidden>
       <section class="admin-section" aria-labelledby="a-orders">
-        <h2 id="a-orders">Customer Orders</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:720px;margin:0 auto 14px;">
+          <h2 id="a-orders" style="margin:0;">Customer Orders</h2>
+          <button type="button" id="clear-all-orders" class="o-remove">Reset Orders &amp; Customers</button>
+        </div>
         <div class="admin-orders" id="admin-orders"></div>
       </section>
     </div>

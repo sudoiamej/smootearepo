@@ -241,6 +241,21 @@
   document.addEventListener("DOMContentLoaded", () => {
     const page = document.body.dataset.page;
     if (page === "login") initLogin();
-    if (page === "admin") initAdmin();
+    if (page === "admin") {
+      initAdmin();
+      const clearAllBtn = $("#clear-all-orders");
+      if (clearAllBtn) {
+        clearAllBtn.addEventListener("click", async () => {
+          if (!confirm("Clear all orders, order items, payments, and customers? Products will stay intact.")) return;
+          const res = await fetch("/api/admin/orders", {
+            method: "DELETE",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ clearAll: true })
+          });
+          if (res.ok) loadOrders();
+          else alert("Failed to reset orders. Make sure the dev server was restarted.");
+        });
+      }
+    }
   });
 })();
