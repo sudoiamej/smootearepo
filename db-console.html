@@ -171,6 +171,10 @@
       font-size: 12px;
     }
     td { font-family: var(--mono); font-size: 12px; }
+    #audit-container td { white-space: normal; word-break: break-word; }
+    #audit-container td:nth-child(1),
+    #audit-container td:nth-child(2) { white-space: nowrap; }
+    #audit-container .table-wrap { max-height: 540px; }
     tr:hover td { background: var(--panel-2); }
     .empty { padding: 16px; color: var(--muted); font-size: 13px; }
 
@@ -247,7 +251,10 @@
       <section class="card">
         <div class="card-head">
           <h2>Realtime SQL &amp; CRUD Audit Log</h2>
-          <button type="button" class="secondary" id="clear-audit-btn">Clear Audit</button>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <label class="toggle" style="font-size:13px;"><input type="checkbox" id="audit-writes-only" checked> Writes Only (INSERT / UPDATE / DELETE)</label>
+            <button type="button" class="secondary" id="clear-audit-btn">Clear Audit</button>
+          </div>
         </div>
         <div id="audit-container"><div class="empty">No operations recorded yet.</div></div>
       </section>
@@ -268,6 +275,7 @@
     const tablesContainer = document.getElementById("tables-container");
     const auditContainer = document.getElementById("audit-container");
     const clearAuditBtn = document.getElementById("clear-audit-btn");
+    const auditWritesOnly = document.getElementById("audit-writes-only");
 
     const BASE_KEYWORDS = [
       "SELECT", "FROM", "WHERE", "INSERT INTO", "VALUES", "UPDATE", "SET",
@@ -369,14 +377,21 @@
         updateGhost();
 
         if (data.audit && data.audit.length > 0) {
-          const auditRows = data.audit.map((a) => ({
-            time: new Date(a.timestamp).toLocaleTimeString(),
-            op: a.operation,
-            sql: a.sql,
-            args: a.args && a.args.length ? JSON.stringify(a.args) : "—",
-            output: a.output
-          }));
-          auditContainer.innerHTML = renderTable(["time", "op", "sql", "args", "output"], auditRows);
+          const filtered = auditWritesOnly.checked
+            ? data.audit.filter((a) => ["INSERT", "UPDATE", "DELETE"].includes(a.operation))
+            : data.audit;
+          if (filtered.length > 0) {
+            const auditRows = filtered.map((a) => ({
+              time: new Date(a.timestamp).toLocaleTimeString(),
+              op: a.operation,
+              sql: a.sql,
+              args: a.args && a.args.length ? JSON.stringify(a.args) : "—",
+              output: a.output
+            }));
+            auditContainer.innerHTML = renderTable(["time", "op", "sql", "args", "output"], auditRows);
+          } else {
+            auditContainer.innerHTML = `<div class="empty">No write operations recorded yet.</div>`;
+          }
         } else {
           auditContainer.innerHTML = `<div class="empty">No operations recorded yet.</div>`;
         }
@@ -415,6 +430,7 @@
 
     runBtn.addEventListener("click", runQuery);
     refreshBtn.addEventListener("click", loadTables);
+    auditWritesOnly.addEventListener("change", loadTables);
     clearAuditBtn.addEventListener("click", async () => {
       await fetch("/api/sql", { method: "DELETE" });
       loadTables();
