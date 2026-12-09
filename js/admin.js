@@ -141,6 +141,7 @@
         if (Array.isArray(data.products) && data.products.length > 0) {
           ALL_PRODUCTS.length = 0;
           data.products.forEach((p) => ALL_PRODUCTS.push({ ...p, available: p.isAvailable }));
+          saveState();
         }
       }
     } catch (_) {}
