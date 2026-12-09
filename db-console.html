@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smooteas Cafe — SQL Live Console</title>
+  <style>
+    :root {
+      --bg: #fff;
+      --panel: #fff;
+      --panel-2: #f5f8f6;
+      --border: #d9d9d9;
+      --text: #2b2b2b;
+      --ink: #0a0a0a;
+      --muted: #666;
+      --ghost: #9ca3af;
+      --accent: #0a0a0a;
+      --accent-2: #16a34a;
+      --err: #dc2626;
+      --head: "Archivo", "Arial Black", system-ui, sans-serif;
+      --body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-family: var(--head); font-size: 18px; color: var(--ink); letter-spacing: -0.02em; }
+    .badge {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .controls { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+    .toggle { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--ink); font-weight: 500; }
+    button {
+      background: var(--ink);
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.85; }
+    button.secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    button.preset {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 5px 10px;
+    }
+    button.preset:hover { color: var(--ink); border-color: var(--ink); }
+
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      gap: 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-head h2 { margin: 0; font-size: 15px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+
+    .editor-wrap {
+      position: relative;
+      background: var(--panel-2);
+      min-height: 120px;
+    }
+    .editor-layer {
+      margin: 0;
+      padding: 14px 16px;
+      font-family: var(--mono);
+      font-size: 14px;
+      line-height: 1.5;
+      letter-spacing: 0;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      tab-size: 2;
+      width: 100%;
+      min-height: 120px;
+    }
+    #sql-ghost {
+      position: absolute;
+      inset: 0;
+      color: var(--ghost);
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #sql-ghost .typed { color: transparent; }
+    #sql-input {
+      position: relative;
+      background: transparent;
+      color: var(--text);
+      border: 0;
+      outline: none;
+      resize: vertical;
+      caret-color: var(--accent);
+    }
+    .editor-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .status-ok { color: var(--accent-2); }
+    .status-err { color: var(--err); }
+
+    .table-wrap { overflow-x: auto; max-height: 360px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--panel-2);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    td { font-family: var(--mono); font-size: 12px; }
+    tr:hover td { background: var(--panel-2); }
+    .empty { padding: 16px; color: var(--muted); font-size: 13px; }
+
+    .tables-grid { display: grid; gap: 16px; }
+    .view-tabs { display: flex; gap: 8px; }
+    .view-tab {
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .view-tab.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Smooteas Cafe — SQL Live Console</h1>
+      <span class="badge" id="db-target">Connecting...</span>
+      <a href="admin.html" style="font-size:13px;font-weight:600;text-decoration:none;margin-left:8px;">&larr; Admin</a>
+    </div>
+    <div class="controls">
+      <label class="toggle">
+        <input type="checkbox" id="live-toggle" checked>
+        Live Auto-Refresh (2s)
+      </label>
+      <span id="last-updated">—</span>
+      <button type="button" class="secondary" id="refresh-btn">Refresh Now</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="view-tabs" role="tablist">
+      <button type="button" class="view-tab active" data-view="console" aria-selected="true">SQL Console &amp; Tables</button>
+      <button type="button" class="view-tab" data-view="audit" aria-selected="false">Audit Log</button>
+    </div>
+
+    <div id="view-console" style="display:grid;gap:20px;">
+    <section class="card">
+      <div class="card-head">
+        <h2>SQL Console <span style="font-weight:400;color:var(--muted);font-size:12px;">(Tab to autocomplete · Ctrl+Enter to run)</span></h2>
+        <button type="button" id="run-btn">Run Query</button>
+      </div>
+      <div class="presets">
+        <button type="button" class="preset" data-sql="SHOW TABLES;">SHOW TABLES;</button>
+        <button type="button" class="preset" data-sql="DESCRIBE products;">DESCRIBE products;</button>
+        <button type="button" class="preset" data-sql="SELECT id, name, category, price_m, price_l, is_available FROM products;">SELECT products</button>
+        <button type="button" class="preset" data-sql="SELECT * FROM orders ORDER BY created_at DESC;">SELECT orders</button>
+        <button type="button" class="preset" data-sql="SELECT o.id AS order_id, o.customer_name, oi.product_name, oi.size, oi.qty, oi.line_total FROM orders o JOIN order_items oi ON oi.order_id = o.id;">JOIN orders + items</button>
+      </div>
+      <div class="editor-wrap">
+        <pre id="sql-ghost" class="editor-layer" aria-hidden="true"></pre>
+        <textarea id="sql-input" class="editor-layer" spellcheck="false" placeholder="Type SQL here (e.g. SHOW TABLES; or SELECT * FROM products;)..."></textarea>
+      </div>
+      <div class="editor-foot">
+        <span id="query-status">Ready.</span>
+        <span id="executed-sql"></span>
+      </div>
+      <div id="query-result"></div>
+    </section>
+
+    <section class="tables-grid" id="tables-container"></section>
+    </div>
+
+    <div id="view-audit" hidden>
+      <section class="card">
+        <div class="card-head">
+          <h2>Realtime SQL &amp; CRUD Audit Log</h2>
+          <button type="button" class="secondary" id="clear-audit-btn">Clear Audit</button>
+        </div>
+        <div id="audit-container"><div class="empty">No operations recorded yet.</div></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const input = document.getElementById("sql-input");
+    const ghost = document.getElementById("sql-ghost");
+    const runBtn = document.getElementById("run-btn");
+    const refreshBtn = document.getElementById("refresh-btn");
+    const liveToggle = document.getElementById("live-toggle");
+    const dbTarget = document.getElementById("db-target");
+    const lastUpdated = document.getElementById("last-updated");
+    const queryStatus = document.getElementById("query-status");
+    const executedSql = document.getElementById("executed-sql");
+    const queryResult = document.getElementById("query-result");
+    const tablesContainer = document.getElementById("tables-container");
+    const auditContainer = document.getElementById("audit-container");
+    const clearAuditBtn = document.getElementById("clear-audit-btn");
+
+    const BASE_KEYWORDS = [
+      "SELECT", "FROM", "WHERE", "INSERT INTO", "VALUES", "UPDATE", "SET",
+      "DELETE FROM", "JOIN", "LEFT JOIN", "ON", "GROUP BY", "ORDER BY",
+      "DESC", "ASC", "LIMIT", "COUNT(*)", "SHOW TABLES;", "DESCRIBE",
+      "CREATE TABLE", "ALTER TABLE", "AND", "OR", "NOT NULL"
+    ];
+    let dynamicWords = [];
+    let currentSuggestion = "";
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function updateGhost() {
+      const val = input.value;
+      const pos = input.selectionStart;
+      currentSuggestion = "";
+
+      if (pos === val.length && val.length > 0) {
+        const match = val.match(/([a-zA-Z0-9_*]+)$/);
+        if (match) {
+          const token = match[1];
+          const upper = token.toUpperCase();
+          const pool = [...new Set([...dynamicWords, ...BASE_KEYWORDS])];
+          const found = pool.find((w) => w.toUpperCase().startsWith(upper) && w.toUpperCase() !== upper);
+          if (found) {
+            currentSuggestion = found.slice(token.length);
+          }
+        }
+      }
+
+      ghost.innerHTML = `<span class="typed">${escapeHtml(val)}</span>${escapeHtml(currentSuggestion)}`;
+      ghost.scrollTop = input.scrollTop;
+    }
+
+    input.addEventListener("input", updateGhost);
+    input.addEventListener("scroll", () => { ghost.scrollTop = input.scrollTop; });
+    input.addEventListener("keydown", (e) => {
+      if ((e.key === "Tab" || (e.key === "ArrowRight" && input.selectionStart === input.value.length)) && currentSuggestion) {
+        e.preventDefault();
+        input.value += currentSuggestion;
+        updateGhost();
+      } else if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        runQuery();
+      }
+    });
+
+    document.querySelectorAll(".preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        input.value = btn.dataset.sql;
+        updateGhost();
+        runQuery();
+      });
+    });
+
+    function renderTable(columns, rows) {
+      if (!columns || columns.length === 0) {
+        return `<div class="empty">Query executed (no columns returned).</div>`;
+      }
+      if (!rows || rows.length === 0) {
+        return `<div class="table-wrap"><table><thead><tr>${columns.map((c) => `<th>${escapeHtml(c)}</th>`).join("")}</tr></thead><tbody><tr><td colspan="${columns.length}" class="empty">0 rows</td></tr></tbody></table></div>`;
+      }
+      const head = `<tr>${columns.map((c) => `<th>${escapeHtml(c)}</th>`).join("")}</tr>`;
+      const body = rows.map((r) => `<tr>${columns.map((c) => `<td>${escapeHtml(r[c] ?? "NULL")}</td>`).join("")}</tr>`).join("");
+      return `<div class="table-wrap"><table><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+    }
+
+    async function loadTables() {
+      try {
+        const res = await fetch("/api/sql");
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to load tables");
+
+        dbTarget.textContent = data.dbTarget || "Connected";
+        lastUpdated.textContent = `Updated ${new Date().toLocaleTimeString()}`;
+
+        const words = [];
+        tablesContainer.innerHTML = data.tables.map((t) => {
+          words.push(t.name);
+          t.columns.forEach((c) => words.push(c.name));
+          const cols = t.columns.map((c) => c.name);
+          return `
+            <article class="card">
+              <div class="card-head">
+                <h2>Table: <span style="font-family:var(--mono);color:var(--accent)">${escapeHtml(t.name)}</span></h2>
+                <span style="font-size:12px;color:var(--muted)">${t.rows.length} row(s)</span>
+              </div>
+              ${renderTable(cols, t.rows)}
+            </article>
+          `;
+        }).join("");
+
+        dynamicWords = words;
+        updateGhost();
+
+        if (data.audit && data.audit.length > 0) {
+          const auditRows = data.audit.map((a) => ({
+            time: new Date(a.timestamp).toLocaleTimeString(),
+            op: a.operation,
+            sql: a.sql,
+            args: a.args && a.args.length ? JSON.stringify(a.args) : "—",
+            output: a.output
+          }));
+          auditContainer.innerHTML = renderTable(["time", "op", "sql", "args", "output"], auditRows);
+        } else {
+          auditContainer.innerHTML = `<div class="empty">No operations recorded yet.</div>`;
+        }
+      } catch (err) {
+        dbTarget.textContent = "Disconnected";
+      }
+    }
+
+    async function runQuery() {
+      const query = input.value.trim();
+      if (!query) return;
+      queryStatus.className = "";
+      queryStatus.textContent = "Running...";
+      executedSql.textContent = "";
+
+      try {
+        const res = await fetch("/api/sql", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Query failed");
+
+        queryStatus.className = "status-ok";
+        queryStatus.textContent = `OK · ${data.rows.length} row(s) · ${data.rowsAffected} affected · ${data.durationMs}ms`;
+        executedSql.textContent = data.executedSql !== query ? `Executed: ${data.executedSql}` : "";
+        queryResult.innerHTML = renderTable(data.columns, data.rows);
+        await loadTables();
+      } catch (err) {
+        queryStatus.className = "status-err";
+        queryStatus.textContent = `Error: ${err.message}`;
+        queryResult.innerHTML = "";
+      }
+    }
+
+    runBtn.addEventListener("click", runQuery);
+    refreshBtn.addEventListener("click", loadTables);
+    clearAuditBtn.addEventListener("click", async () => {
+      await fetch("/api/sql", { method: "DELETE" });
+      loadTables();
+    });
+
+    document.querySelectorAll(".view-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const view = tab.dataset.view;
+        document.querySelectorAll(".view-tab").forEach((t) => {
+          const active = t.dataset.view === view;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", String(active));
+        });
+        document.getElementById("view-console").style.display = view === "console" ? "grid" : "none";
+        document.getElementById("view-audit").hidden = view !== "audit";
+      });
+    });
+
+    loadTables();
+    setInterval(() => {
+      if (liveToggle.checked) loadTables();
+    }, 2000);
+  </script>
+</body>
+</html>

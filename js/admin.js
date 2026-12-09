@@ -184,14 +184,25 @@
       list.forEach((o) => {
         const card = document.createElement("article");
         card.className = "o-card";
-        const name = `${o.customer.firstName} ${o.customer.lastName}`.trim();
-        card.innerHTML = `<div class="o-info"><h3></h3><p></p></div>
+        const name = o.customer ? `${o.customer.firstName} ${o.customer.lastName}`.trim() : (o.customerName || "Guest");
+        const phone = o.customer ? o.customer.phone : (o.contactNumber || "—");
+        const ref = o.orderRef || `#${o.id}`;
+        const total = o.totalAmount ?? o.total ?? 0;
+        const when = o.createdAt ? new Date(o.createdAt).toLocaleString() : "";
+        const items = Array.isArray(o.items) ? o.items : [];
+        card.innerHTML = `<div class="o-info"><h3></h3><p class="o-meta"></p><ul class="o-items"></ul></div>
           <div class="o-actions">
             <select class="o-status" aria-label="Order status"></select>
             <button type="button" class="o-remove">Remove</button>
           </div>`;
-        $("h3", card).textContent = `${o.orderRef} — ${peso(o.totalAmount)}`;
-        $("p", card).textContent = `${name} (${o.customer.phone}) · ${o.paymentMethod.toUpperCase()}`;
+        $("h3", card).textContent = `${ref} — ${peso(total)}`;
+        $(".o-meta", card).textContent = `${name} (${phone}) · ${String(o.paymentMethod || "cash").toUpperCase()}${when ? ` · ${when}` : ""}`;
+        const itemsEl = $(".o-items", card);
+        items.forEach((it) => {
+          const li = document.createElement("li");
+          li.textContent = `${it.qty}× ${it.productName} (${it.size}) — ${peso(it.lineTotal ?? (it.unitPrice * it.qty))}`;
+          itemsEl.appendChild(li);
+        });
         const sel = $(".o-status", card);
         statuses.forEach((s) => {
           const opt = document.createElement("option");

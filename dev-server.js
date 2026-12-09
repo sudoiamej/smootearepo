@@ -23,7 +23,8 @@ const apiRoutes = {
   "/api/orders": require("./api/orders"),
   "/api/admin/login": require("./api/admin/login"),
   "/api/admin/products": require("./api/admin/products"),
-  "/api/admin/orders": require("./api/admin/orders")
+  "/api/admin/orders": require("./api/admin/orders"),
+  "/api/sql": require("./api/sql")
 };
 const orderById = require("./api/orders/[id]");
 
